@@ -328,45 +328,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="lede">Karekod bu sayfaya götürür. Bir dükkân listede ve haritada yoksa üzerindeki rozet geçerli değildir. Aşağıdaki harita örnek verilerle hazırlanmış bir taslaktır.</p>
     </div>
     <div class="map-grid">
-      <div class="map-box">
-        <svg viewBox="0 0 640 420" role="img" aria-label="Örnek mahalle haritası: okul ve beş örnek güvenli nokta">
-          <rect width="640" height="420" fill="none"/>
-          <rect class="m-park" x="40" y="320" width="150" height="80" rx="14"/>
-          <text class="m-label" x="115" y="365" text-anchor="middle">Park</text>
-          <rect class="m-street" x="0" y="98" width="640" height="24"/>
-          <rect class="m-street" x="0" y="288" width="640" height="24"/>
-          <rect class="m-street" x="128" y="0" width="24" height="420"/>
-          <rect class="m-street" x="308" y="0" width="24" height="420"/>
-          <rect class="m-street" x="488" y="0" width="24" height="420"/>
-          <text class="m-label" x="600" y="114" text-anchor="end">Ana Cadde</text>
-          <text class="m-label" x="600" y="304" text-anchor="end">Gül Sokak</text>
-          <text class="m-label" transform="translate(145,408) rotate(-90)">Çınar Sokak</text>
-          <text class="m-label" transform="translate(325,408) rotate(-90)">Okul Caddesi</text>
-          <text class="m-label" transform="translate(505,408) rotate(-90)">Lale Sokak</text>
-          <circle class="m-ring" cx="385" cy="190" r="140"/>
-          <rect class="m-school" x="345" y="168" width="80" height="44" rx="6"/>
-          <text x="385" y="195" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="13" fill="#FBF6EA">Okul</text>
-          <text class="m-label" x="385" y="344" text-anchor="middle" style="display:none">.</text>
-          <text class="m-label" x="385" y="50" text-anchor="middle">Kesikli halka: okuldan yaklaşık 3 dk yürüme</text>
-          <g id="pins"></g>
-        </svg>
-      </div>
-      <div class="map-side">
-        <span class="sample-tag">ÖRNEK VERİ: gerçek dükkânlar onaylandıkça burada yayınlanacak</span>
-        <ul class="shoplist" id="shoplist"></ul>
-        <div class="detail" aria-live="polite">
-          <h3 id="d-name"></h3>
-          <dl>
-            <dt>Adres</dt><dd id="d-addr"></dd>
-            <dt>Çalışma saati</dt><dd id="d-hours"></dd>
-            <dt>Okula uzaklık</dt><dd id="d-dist"></dd>
-          </dl>
-        </div>
+      <div class="map-box" style="width: 100%; flex: 1 1 100%;">
+        <iframe 
+          src="https://www.google.com/maps/d/u/0/embed?mid=13s598lWEUKWskYP1ZMpH6I2Wk2cIYFg&ehbc=2E312F" 
+          width="100%" 
+          height="500" 
+          style="border:0; display:block;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
       </div>
     </div>
   </div>
 </section>
-
 <section id="sss" style="background:var(--surface-2)">
   <div class="wrap">
     <div class="sec-head">
