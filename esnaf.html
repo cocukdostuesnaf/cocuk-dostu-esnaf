@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B2F5B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Esnaf Paneli" />
+  <title>Çocuk Dostu Esnaf — Onaylı Esnaf Acil Paneli</title>
+  <style>
+    :root {
+      --navy: #1B2F5B;
+      --gold: #C9A66B;
+      --teal: #0f766e;
+      --red: #b91c1c;
+      --bg: #FBF6EA;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #E3D8BE;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--navy);
+      color: #FBF6EA;
+      padding: 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(27, 47, 91, 0.25);
+    }
+
+    header h1 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+    header p { margin: 4px 0 0; font-size: 0.8rem; color: #D6DCEB; }
+
+    main { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .hidden { display: none !important; }
+
+    .badge {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #137333;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .badge-demo { background: #fef3c7; color: #92400e; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-112 { background: var(--red); color: #fff; font-size: 1.06rem; padding: 15px; }
+    .btn-wa { background: #15803d; color: #fff; }
+    .btn-sms { background: var(--teal); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    .hold-wrap { position: relative; margin: 10px 0 6px; user-select: none; -webkit-user-select: none; }
+
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      padding: 22px 16px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+    }
+
+    .hold-progress {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%; width: 0%;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .hold-label { position: relative; z-index: 2; display: block; }
+    .hold-sub { position: relative; z-index: 2; display: block; font-size: 0.78rem; font-weight: 500; margin-top: 4px; opacity: 0.92; }
+
+    .alert-box {
+      background: #e6f4ea;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .status-warn { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; }
+
+    .log-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 9px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .link-btn { background: none; border: none; color: var(--red); font-weight: 700; font-size: 0.85rem; cursor: pointer; padding: 4px 6px; }
+    .error-msg { color: var(--red); font-size: 0.85rem; font-weight: 600; margin: -4px 0 10px; }
+    code { background: #f3ebd8; padding: 2px 6px; border-radius: 5px; font-size: 0.82rem; color: var(--navy); }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    footer p { margin: 4px 0; }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Çocuk Dostu Esnaf — Acil Koordinasyon Paneli</h1>
+    <p>Onaylı Esnaf İçin Canlı Bildirim Prototipi (ntfy)</p>
+  </header>
+
+  <main>
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="loginView" class="card">
+      <span class="badge badge-demo">KAPALI DEVRE PROTOTİP</span>
+      <h2 style="margin: 4px 0 8px; font-size: 1.1rem;">Onaylı Esnaf Girişi</h2>
+      <p class="muted" style="margin-top: 0;">
+        Bu panel yalnızca doğrulama kodu tanımlanan esnafların hızlı koordinasyon ve ilk destek adımlarına ulaşması içindir.
+      </p>
+
+      <label for="merchantSelect">Esnaf / İşletme Kodu</label>
+      <select id="merchantSelect">
+        <option value="ESN-01 | Örnek Kırtasiye">ESN-01 | Örnek Kırtasiye</option>
+        <option value="ESN-02 | Örnek Fırın">ESN-02 | Örnek Fırın</option>
+        <option value="ESN-03 | Örnek Market">ESN-03 | Örnek Market</option>
+        <option value="ESN-04 | Örnek Eczane">ESN-04 | Örnek Eczane</option>
+      </select>
+
+      <label for="pinInput">Doğrulama PIN Kodu</label>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Demo PIN: 2027" />
+      <div id="loginError" class="error-msg hidden">Hatalı PIN kodu. Demo giriş için: 2027</div>
+
+      <button class="btn btn-primary" id="loginBtn">Panele Giriş Yap</button>
+      <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">Ana Sayfaya / Haritaya Dön</a>
+    </section>
+
+    <!-- 2. ANA PANEL -->
+    <section id="appView" class="hidden">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <span class="badge">ONAYLI ESNAF</span>
+            <div id="merchantLabel" style="font-weight: 700; font-size: 0.98rem;"></div>
+          </div>
+          <button class="link-btn" id="logoutBtn">Çıkış</button>
+        </div>
+        <p class="muted" style="margin: 6px 0 0;">
+          Rol tanımı: <strong>Fiziki müdahale değil</strong>; güvenli ortam sağlama, 112 ve okul iletişimini hızlandırma ve tanıklık.
+        </p>
+        <p class="muted" style="margin: 6px 0 0;">
+          ntfy Kanalı: <code id="topicDisplay"></code>
+        </p>
+      </div>
+
+      <!-- ACİL BUTON -->
+      <div class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.05rem;">Hızlı Destek Çağrısı</h2>
+        <p class="muted" style="margin: 0 0 8px;">
+          Yanlış basmayı önlemek için aşağıdaki butona <strong>3 saniye basılı tutun</strong>.
+        </p>
+
+        <div class="hold-wrap">
+          <button id="holdBtn" class="hold-btn" type="button">
+            <div id="holdProgress" class="hold-progress"></div>
+            <span class="hold-label" id="holdLabel">DESTEK ÇAĞRISI OLUŞTUR</span>
+            <span class="hold-sub" id="holdSub">Başlatmak için 3 saniye basılı tutun</span>
+          </button>
+        </div>
+
+        <div id="activeAlert" class="alert-box hidden"></div>
+
+        <div style="margin-top: 12px;">
+          <a href="tel:112" class="btn btn-112">112 ACİL ÇAĞRI MERKEZİNİ ARA</a>
+        </div>
+
+        <div class="grid-2">
+          <button id="waBtn" class="btn btn-wa" type="button">WhatsApp Konum</button>
+          <button id="smsBtn" class="btn btn-sms" type="button">SMS Konum</button>
+        </div>
+        <button id="copyBtn" class="btn btn-outline" type="button" style="margin-top: 10px;">
+          Hazır Çağrı Mesajını Kopyala
+        </button>
+        <a id="ntfyOpenBtn" href="#" target="_blank" class="btn btn-outline" style="margin-top: 10px;">
+          ntfy Kanalını Aç (Canlı Akış)
+        </a>
+        <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">
+          Haritaya Dön
+        </a>
+        <p id="copyFeedback" class="muted hidden" style="margin: 6px 0 0; color: #15803d; font-weight: 600;">
+          Mesaj kopyalandı.
+        </p>
+      </div>
+
+      <!-- ÇEVRİM DIŞI ACİL DURUM ADIM KARTI -->
+      <div class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.02rem;">Acil Durum Adım Kartı (Çevrim Dışı)</h2>
+        <div class="checklist-item">
+          <input type="checkbox" id="c1" />
+          <label for="c1" style="margin:0; font-weight:400;">Çocuğu kapı önü / kasa yanı gibi <strong>açık ve görünür</strong> güvenli alanda bekletin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c2" />
+          <label for="c2" style="margin:0; font-weight:400;">Sakin ses tonuyla konuşun, kişisel bilgi sorgulaması yapmayın.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c3" />
+          <label for="c3" style="margin:0; font-weight:400;"><strong>Fiziki müdahale veya tartışmaya</strong> kesinlikle girmeyin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c4" />
+          <label for="c4" style="margin:0; font-weight:400;"><strong>112</strong> ve okul idaresine/rehberlik servisine bilgi verin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c5" />
+          <label for="c5" style="margin:0; font-weight:400;">Yetkililer veya doğrulanmış aile üyesi gelene kadar çocuğu yalnız bırakmayın.</label>
+        </div>
+      </div>
+
+      <!-- BİLDİRİM KAYDI -->
+      <div class="card">
+        <div class="topbar">
+          <h2 style="margin: 0; font-size: 1.02rem;">Koordinasyon Kayıtları</h2>
+          <button class="link-btn" id="clearLogBtn" style="color: var(--muted);">Temizle</button>
+        </div>
+        <div id="logList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Proje Danışman Öğretmeni:</strong> Ömer Faruk Tanhan</p>
+    <p><strong>Öğrenciler:</strong> Muhammed Talha Uyanık, Muhammed Musap Cengiz, Hamza Burak Yavuzer</p>
+    <p><strong>Danışman İletişim:</strong> <a href="tel:+905424750998">0542 475 09 98</a></p>
+    <p style="margin-top:6px;">Çocuk Dostu Esnaf • TÜBİTAK 2204-B Dijital Prototip</p>
+  </footer>
+
+  <script>
+    const DEMO_PIN = "2027";
+    const HOLD_DURATION = 3000;
+    const NTFY_TOPIC = "cocuk-dostu-esnaf-batman-94x2";
+    const NTFY_BASE_URL = "https://ntfy.sh";
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const merchantSelect = document.getElementById("merchantSelect");
+    const pinInput = document.getElementById("pinInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const merchantLabel = document.getElementById("merchantLabel");
+    const topicDisplay = document.getElementById("topicDisplay");
+    const ntfyOpenBtn = document.getElementById("ntfyOpenBtn");
+
+    const holdBtn = document.getElementById("holdBtn");
+    const holdProgress = document.getElementById("holdProgress");
+    const holdLabel = document.getElementById("holdLabel");
+    const holdSub = document.getElementById("holdSub");
+    const activeAlert = document.getElementById("activeAlert");
+
+    const waBtn = document.getElementById("waBtn");
+    const smsBtn = document.getElementById("smsBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    const logList = document.getElementById("logList");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+
+    topicDisplay.textContent = NTFY_TOPIC;
+    ntfyOpenBtn.href = `${NTFY_BASE_URL}/${NTFY_TOPIC}`;
+
+    let currentMerchant = localStorage.getItem("cde_merchant") || "";
+    let lastCoords = null;
+    let holdTimer = null;
+    let holdStart = 0;
+    let animFrame = null;
+
+    function openApp(merchant) {
+      currentMerchant = merchant;
+      localStorage.setItem("cde_merchant", merchant);
+      merchantLabel.textContent = merchant;
+      loginView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      renderLogs();
+    }
+
+    function logout() {
+      localStorage.removeItem("cde_merchant");
+      currentMerchant = "";
+      pinInput.value = "";
+      loginError.classList.add("hidden");
+      appView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+    }
+
+    loginBtn.addEventListener("click", () => {
+      if (pinInput.value.trim() === DEMO_PIN) {
+        loginError.classList.add("hidden");
+        openApp(merchantSelect.value);
+      } else {
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loginBtn.click();
+    });
+
+    logoutBtn.addEventListener("click", logout);
+    if (currentMerchant) openApp(currentMerchant);
+
+    function getTimeStr() {
+      return new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function buildMessage(coords) {
+      const time = getTimeStr();
+      const locText = coords
+        ? `https://maps.google.com/?q=${coords.lat},${coords.lng}`
+        : "(Konum izni kapalı / okul çevresi)";
+      return `[ÇOCUK DOSTU ESNAF - DESTEK ÇAĞRISI]\nİşletme: ${currentMerchant}\nSaat: ${time}\nDurum: Okul çevresinde desteğe ihtiyaç duyan öğrenci var. Yetkililer ulaşana kadar güvenli alanda bekleniyor.\nKonum: ${locText}`;
+    }
+
+    function saveLog(entry) {
+      const logs = JSON.parse(localStorage.getItem("cde_logs") || "[]");
+      logs.unshift(entry);
+      localStorage.setItem("cde_logs", JSON.stringify(logs.slice(0, 10)));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("cde_logs") || "[]");
+      if (logs.length === 0) {
+        logList.innerHTML = `<p class="muted" style="margin-top:8px;">Henüz çağrı kaydı yok.</p>`;
+        return;
+      }
+      logList.innerHTML = logs.map((item) => `
+        <div class="log-item">
+          <strong>${item.time}</strong> — ${item.merchant}<br />
+          <span class="muted">${item.locationText}</span>
+        </div>
+      `).join("");
+    }
+
+    clearLogBtn.addEventListener("click", () => {
+      localStorage.removeItem("cde_logs");
+      renderLogs();
+    });
+
+    async function sendNtfy(coords, time) {
+      const locUrl = coords ? `https://maps.google.com/?q=${coords.lat},${coords.lng}` : "";
+      const bodyText = `İşletme: ${currentMerchant}\nSaat: ${time}\nOkul çevresinde desteğe ihtiyaç duyan öğrenci var.${locUrl ? "\nKonum: " + locUrl : ""}`;
+
+      try {
+        const res = await fetch(`${NTFY_BASE_URL}/${NTFY_TOPIC}`, {
+          method: "POST",
+          headers: {
+            "Title": "Cocuk Dostu Esnaf - Destek Cagrisi",
+            "Priority": "5",
+            "Tags": "rotating_light,shield"
+          },
+          body: bodyText
+        });
+        if (res.ok) return { ok: true, msg: "ntfy bildirimi kanala gönderildi." };
+        return { ok: false, msg: `ntfy sunucusu tarayıcı gönderimini reddetti (HTTP ${res.status}).` };
+      } catch (err) {
+        return { ok: false, msg: "Tarayıcı gönderimi engellendi (CORS / bağlantı)." };
+      }
+    }
+
+    function triggerEmergency() {
+      holdLabel.textContent = "ÇAĞRI OLUŞTURULDU";
+      holdSub.textContent = "Konum alınıyor ve bildirim gönderiliyor...";
+      holdProgress.style.width = "100%";
+
+      const finish = async (coords) => {
+        lastCoords = coords;
+        const time = getTimeStr();
+        const locTxt = coords
+          ? `GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`
+          : "Konum alınamadı (izin kapalı)";
+
+        const ntfyResult = await sendNtfy(coords, time);
+
+        activeAlert.classList.remove("hidden", "status-warn");
+        if (!ntfyResult.ok) activeAlert.classList.add("status-warn");
+
+        activeAlert.innerHTML = `
+          <strong>Destek çağrısı kaydedildi (${time}).</strong><br />
+          İşletme: ${currentMerchant}<br />
+          ${locTxt}<br />
+          <strong>ntfy durumu:</strong> ${ntfyResult.msg}<br />
+          <em>Şimdi 112 butonundan arama yapabilir veya WhatsApp/SMS ile konum paylaşabilirsiniz.</em>
+        `;
+
+        saveLog({
+          time,
+          merchant: currentMerchant,
+          locationText: `${locTxt} • ${ntfyResult.ok ? "ntfy gönderildi" : "yerel kayıt"}`
+        });
+
+        setTimeout(() => {
+          holdProgress.style.width = "0%";
+          holdLabel.textContent = "DESTEK ÇAĞRISI OLUŞTUR";
+          holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+        }, 1800);
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => finish({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          () => finish(null),
+          { enableHighAccuracy: true, timeout: 4000 }
+        );
+      } else {
+        finish(null);
+      }
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      if (holdTimer) return;
+      holdStart = Date.now();
+      holdSub.textContent = "Basılı tutmaya devam edin...";
+
+      const step = () => {
+        const elapsed = Date.now() - holdStart;
+        const pct = Math.min((elapsed / HOLD_DURATION) * 100, 100);
+        holdProgress.style.width = pct + "%";
+        if (elapsed < HOLD_DURATION) animFrame = requestAnimationFrame(step);
+      };
+      animFrame = requestAnimationFrame(step);
+
+      holdTimer = setTimeout(() => {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        cancelAnimationFrame(animFrame);
+        triggerEmergency();
+      }, HOLD_DURATION);
+    }
+
+    function cancelHold() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        cancelAnimationFrame(animFrame);
+        holdProgress.style.width = "0%";
+        holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+      }
+    }
+
+    holdBtn.addEventListener("mousedown", startHold);
+    holdBtn.addEventListener("touchstart", startHold, { passive: false });
+    ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((ev) => {
+      holdBtn.addEventListener(ev, cancelHold);
+    });
+
+    waBtn.addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildMessage(lastCoords))}`, "_blank");
+    });
+
+    smsBtn.addEventListener("click", () => {
+      window.location.href = `sms:?body=${encodeURIComponent(buildMessage(lastCoords))}`;
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage(lastCoords));
+        copyFeedback.classList.remove("hidden");
+        setTimeout(() => copyFeedback.classList.add("hidden"), 2000);
+      } catch {
+        alert(buildMessage(lastCoords));
+      }
+    });
+  </script>
+</body>
+</html>
