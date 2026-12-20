@@ -328,7 +328,7 @@
     const DEMO_PIN = "2027";
     const HOLD_DURATION = 3000;
     const NTFY_TOPIC = "cocuk-dostu-esnaf-batman-94x2";
-    const NTFY_BASE_URL = "https://ntfy.sh";
+    const NTFY_BASE_URL = "https://esnaf-bildiriim.alitanhan6.workers.dev";
 
     const loginView = document.getElementById("loginView");
     const appView = document.getElementById("appView");
@@ -355,7 +355,7 @@
     const clearLogBtn = document.getElementById("clearLogBtn");
 
     topicDisplay.textContent = NTFY_TOPIC;
-    ntfyOpenBtn.href = `${NTFY_BASE_URL}/${NTFY_TOPIC}`;
+    ntfyOpenBtn.href = `https://ntfy.sh/${NTFY_TOPIC}`;
 
     let currentMerchant = localStorage.getItem("cde_merchant") || "";
     let lastCoords = null;
