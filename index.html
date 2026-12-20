@@ -1,441 +1,565 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Çocuk Dostu Esnaf</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
-<style>
-/* Layout: sola yaslı hero (metin + rozet), lacivert bantlı işleyiş bölümü, çocuklar için büyük yazılı rehber, şematik örnek harita.
-   Fikir: tente şeridi sayfanın en üstünde, logodaki dükkân tentesini taşır. */
-:root{
-  --bg:#FBF6EA;
-  --surface:#FFFFFF;
-  --surface-2:#F3EBD8;
-  --fg:#1B2F5B;
-  --muted:#4A5B80;
-  --line:#E3D8BE;
-  --navy:#1B2F5B;
-  --on-navy:#FBF6EA;
-  --gold:#C9A66B;
-  --gold-ink:#7A5C24;
-  --focus:#1B2F5B;
-  --font-display:'Poppins','Segoe UI',Arial,sans-serif;
-  --font-body:'Nunito Sans','Segoe UI',Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#101C38; --surface:#17274A; --surface-2:#1B2F5B; --fg:#FBF6EA; --muted:#B9C2D8;
-    --line:#2B3E6B; --gold-ink:#D9BC85; --focus:#C9A66B; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#101C38; --surface:#17274A; --surface-2:#1B2F5B; --fg:#FBF6EA; --muted:#B9C2D8;
-  --line:#2B3E6B; --gold-ink:#D9BC85; --focus:#C9A66B; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6}
-h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(1.6rem,3.8vw,2.3rem);font-weight:700}
-h3{font-size:1.15rem;font-weight:700}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1100px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.lede{font-size:1.15rem;color:var(--muted);max-width:56ch}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B2F5B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Esnaf Paneli" />
+  <title>Çocuk Dostu Esnaf — Onaylı Esnaf Acil Paneli</title>
+  <style>
+    :root {
+      --navy: #1B2F5B;
+      --gold: #C9A66B;
+      --teal: #0f766e;
+      --red: #b91c1c;
+      --bg: #FBF6EA;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #E3D8BE;
+      --radius: 14px;
+    }
 
-/* tente */
-.awning-stripe{height:22px;background:repeating-linear-gradient(90deg,var(--navy) 0 48px,var(--gold) 48px 96px)}
-.awning-scallop{height:24px;background-image:radial-gradient(circle at 24px 0,var(--navy) 23.5px,transparent 24px),radial-gradient(circle at 72px 0,var(--gold) 23.5px,transparent 24px);background-size:96px 24px;background-repeat:repeat-x}
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-/* üst çubuk */
-.topbar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px}
-.brand{font-family:var(--font-display);font-weight:800;text-decoration:none;font-size:1.05rem}
-.brand{display:inline-flex;align-items:center;gap:10px}
-.brand-logo{width:44px;height:44px;flex:none}
-.brand span span{color:var(--gold-ink)}
-.topbar nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.95rem;font-weight:600}
-.topbar nav a{text-decoration:none;color:var(--muted)}
-.topbar nav a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
 
-/* hero */
-.hero{padding-block:24px 64px}
-.hero .wrap{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
-.hero-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.hero-logo{flex:0 1 380px;min-width:0;margin-inline:auto}
-.hero-logo svg{width:100%;height:auto;display:block}
-.badge{align-self:flex-start;font-size:.8rem;font-weight:700;padding:4px 12px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold-ink)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.btn{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:.98rem;padding:13px 22px;border-radius:10px;text-decoration:none;border:2px solid var(--navy);background:var(--navy);color:var(--on-navy)}
-.btn:hover{background:var(--surface-2);color:var(--fg)}
-.btn.alt{background:transparent;color:var(--fg);border-color:var(--gold)}
-.btn.alt:hover{background:var(--surface-2)}
-:root[data-theme="dark"] .btn,
-:root:not([data-theme="light"]) .btn{border-color:var(--gold)}
+    header {
+      background: var(--navy);
+      color: #FBF6EA;
+      padding: 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(27, 47, 91, 0.25);
+    }
 
-section{padding-block:72px}
-.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:62ch}
+    header h1 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+    header p { margin: 4px 0 0; font-size: 0.8rem; color: #D6DCEB; }
 
-/* neden */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
-.why article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.why p{color:var(--muted)}
+    main { max-width: 480px; margin: 0 auto; padding: 16px; }
 
-/* işleyiş */
-.band{background:var(--navy);color:var(--on-navy)}
-.band .eyebrow{color:var(--gold)}
-.band .lede,.band p{color:#D6DCEB}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--gold);padding-top:16px;display:flex;flex-direction:column;gap:8px}
-.steps li::before{content:counter(s);font-family:var(--font-display);font-weight:800;font-size:2.2rem;color:var(--gold);line-height:1}
-.steps h3{color:var(--on-navy)}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
 
-/* esnaf rehberi */
-.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.guide section{padding:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.card li{display:flex;gap:12px;align-items:flex-start}
-.card li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:2px}
-.do li::before{content:"✓";background:var(--navy);color:var(--on-navy)}
-.dont li::before{content:"✕";background:var(--gold);color:#1B2F5B}
-.note{margin-top:20px;font-size:.92rem;color:var(--muted);border-left:4px solid var(--gold);padding-left:14px;max-width:70ch}
+    .hidden { display: none !important; }
 
-/* çocuklar */
-.kids{background:var(--surface-2)}
-.kid-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
-.kid-step{background:var(--surface);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--navy)}
-.kid-step .big{font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1.2}
-.kid-step p{font-size:1.1rem}
-.help{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:1.05rem}
-.help b{font-family:var(--font-display);font-size:1.6rem;color:var(--gold-ink);margin-right:6px}
+    .badge {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #137333;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
-/* harita */
-.map-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-.map-box{flex:2 1 380px;min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface-2)}
-.map-box svg{display:block;width:100%;height:auto}
-.map-side{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.shoplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.shoplist button{width:100%;text-align:left;font:inherit;font-weight:700;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.shoplist button small{font-weight:600;color:var(--muted)}
-.shoplist button[aria-pressed="true"]{border-color:var(--navy);background:var(--surface-2);box-shadow:inset 4px 0 0 var(--gold)}
-.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.95rem}
-.detail dt{color:var(--muted)}
-.detail dd{margin:0;font-weight:700}
-.sample-tag{font-size:.8rem;font-weight:700;color:var(--gold-ink)}
-.m-street{fill:var(--surface)}
-.m-label{font:600 11px var(--font-body);fill:var(--muted)}
-.m-park{fill:color-mix(in srgb,var(--gold) 28%,transparent)}
-.m-school{fill:var(--navy)}
-.m-ring{fill:none;stroke:var(--gold-ink);stroke-width:2;stroke-dasharray:6 6}
-.pin{cursor:pointer;transition:transform .15s}
-.pin circle.dot{fill:var(--navy);stroke:var(--gold);stroke-width:3}
-.pin path{fill:var(--gold)}
-.pin.active circle.dot{stroke:var(--gold-ink);stroke-width:4}
-.pin:focus-visible{outline:none}
-.pin:focus-visible circle.dot{stroke:var(--focus);stroke-width:5}
+    .badge-demo { background: #fef3c7; color: #92400e; }
 
-/* sss */
-.faq{display:flex;flex-direction:column;gap:10px;max-width:760px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
-summary{cursor:pointer;font-family:var(--font-display);font-weight:600;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--gold-ink)}
-details[open] summary::after{content:"–"}
-details p{padding:0 20px 18px;color:var(--muted)}
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
 
-/* katılım */
-.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.contact{margin-top:20px;display:flex;flex-direction:column;gap:6px;font-weight:700}
-.contact span{font-weight:400;color:#D6DCEB}
-.placeholder{display:inline-block;border:1.5px dashed var(--gold);border-radius:6px;padding:2px 10px;color:var(--gold);user-select:all}
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      background: #fff;
+    }
 
-footer{padding-block:32px;font-size:.9rem;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-</style>
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-art" viewBox="0 0 1000 1000">
-  
-  <defs>
-    <clipPath id="inner"><circle cx="500" cy="500" r="455"/></clipPath>
-  </defs>
-  <circle cx="500" cy="500" r="490" fill="#1B2F5B"/>
-  <circle cx="500" cy="500" r="455" fill="#FBF6EA"/>
-  <circle cx="500" cy="500" r="438" fill="none" stroke="#C9A66B" stroke-width="6"/>
-  <g clip-path="url(#inner)">
-    <polygon points="300,130 350,130 260,300 180,300" fill="#1B2F5B"/>
-    <polygon points="350,130 400,130 340,300 260,300" fill="#C9A66B"/>
-    <polygon points="400,130 450,130 420,300 340,300" fill="#1B2F5B"/>
-    <polygon points="450,130 500,130 500,300 420,300" fill="#C9A66B"/>
-    <polygon points="500,130 550,130 580,300 500,300" fill="#1B2F5B"/>
-    <polygon points="550,130 600,130 660,300 580,300" fill="#C9A66B"/>
-    <polygon points="600,130 650,130 740,300 660,300" fill="#1B2F5B"/>
-    <polygon points="650,130 700,130 820,300 740,300" fill="#C9A66B"/>
-    <circle cx="220" cy="300" r="40" fill="#1B2F5B"/>
-    <circle cx="300" cy="300" r="40" fill="#C9A66B"/>
-    <circle cx="380" cy="300" r="40" fill="#1B2F5B"/>
-    <circle cx="460" cy="300" r="40" fill="#C9A66B"/>
-    <circle cx="540" cy="300" r="40" fill="#1B2F5B"/>
-    <circle cx="620" cy="300" r="40" fill="#C9A66B"/>
-    <circle cx="700" cy="300" r="40" fill="#1B2F5B"/>
-    <circle cx="780" cy="300" r="40" fill="#C9A66B"/>
-    <line x1="215" y1="330" x2="215" y2="570" stroke="#1B2F5B" stroke-width="8" stroke-linecap="round"/>
-    <line x1="785" y1="330" x2="785" y2="570" stroke="#1B2F5B" stroke-width="8" stroke-linecap="round"/>
-    <line x1="160" y1="572" x2="840" y2="572" stroke="#1B2F5B" stroke-width="8" stroke-linecap="round"/>
-    <ellipse cx="410" cy="600" rx="88" ry="62" fill="#1B2F5B"/>
-    <ellipse cx="590" cy="600" rx="88" ry="62" fill="#1B2F5B"/>
-    <path d="M348,425 Q295,440 300,515 Q335,495 352,470 Z" fill="#1B2F5B"/>
-    <circle cx="410" cy="450" r="70" fill="#FBF6EA" stroke="#1B2F5B" stroke-width="8"/>
-    <path d="M338,452 A72 72 0 0 1 482,452 Q470 405 410 398 Q352 405 338 452 Z" fill="#1B2F5B"/>
-    <circle cx="385" cy="458" r="7" fill="#1B2F5B"/>
-    <circle cx="435" cy="458" r="7" fill="#1B2F5B"/>
-    <path d="M388,484 Q410 502 432 484" fill="none" stroke="#1B2F5B" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="590" cy="450" r="70" fill="#FBF6EA" stroke="#1B2F5B" stroke-width="8"/>
-    <path d="M518,452 Q515 380 585 372 Q600 360 625 372 Q665 385 662 452 Q645 412 590 406 Q540 410 518 452 Z" fill="#1B2F5B"/>
-    <path d="M640,372 Q668 360 676 378 Q655 380 640 372 Z" fill="#1B2F5B"/>
-    <circle cx="565" cy="458" r="7" fill="#1B2F5B"/>
-    <circle cx="615" cy="458" r="7" fill="#1B2F5B"/>
-    <path d="M568,484 Q590 502 612,484" fill="none" stroke="#1B2F5B" stroke-width="7" stroke-linecap="round"/>
-    <rect x="0" y="615" width="1000" height="145" fill="#1B2F5B"/>
-    <text x="500" y="712" text-anchor="middle" font-family="Poppins,'Segoe UI',Arial,sans-serif" font-weight="800" font-size="72" fill="#FBF6EA">Çocuk Dostu <tspan fill="#C9A66B">Esnaf</tspan></text>
-    <text x="500" y="842" text-anchor="middle" font-family="Poppins,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="50" fill="#1B2F5B">Gönüllü Güvenli Nokta</text>
-  </g>
-</symbol></svg>
-<div class="awning-stripe" aria-hidden="true"></div>
-<div class="awning-scallop" aria-hidden="true"></div>
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-112 { background: var(--red); color: #fff; font-size: 1.06rem; padding: 15px; }
+    .btn-wa { background: #15803d; color: #fff; }
+    .btn-sms { background: var(--teal); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
 
-<header class="wrap topbar">
-  <a class="brand" href="#basi"><svg class="brand-logo" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#logo-art"/></svg><span class="brand-name">Çocuk Dostu <span>Esnaf</span></span></a>
-  <nav aria-label="Sayfa bölümleri">
-    <a href="#neden">Neden</a>
-    <a href="#isleyis">İşleyiş</a>
-    <a href="#esnaf">Esnaf için</a>
-    <a href="#cocuklar">Çocuklar için</a>
-    <a href="#harita">Harita</a>
-    <a href="#sss">Sorular</a>
-  </nav>
-</header>
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
-<main id="basi">
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <span class="badge">Mahalle dayanışma projesi</span>
-      <h1>Mahallenin esnafı, çocukların güvenli noktası.</h1>
-      <p class="lede">Çocuk Dostu Esnaf, gönüllü esnafın dükkânını tehlike anında çocuklara açtığı bir mahalle ağıdır. Vitrinde bu işareti gören çocuk, içeri girip yardım isteyebileceğini bilir.</p>
-      <div class="actions">
-        <a class="btn" href="#isleyis">Proje nasıl işliyor?</a>
-        <a class="btn alt" href="#harita">Güvenli noktaları gör</a>
+    .hold-wrap { position: relative; margin: 10px 0 6px; user-select: none; -webkit-user-select: none; }
+
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      padding: 22px 16px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+    }
+
+    .hold-progress {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%; width: 0%;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .hold-label { position: relative; z-index: 2; display: block; }
+    .hold-sub { position: relative; z-index: 2; display: block; font-size: 0.78rem; font-weight: 500; margin-top: 4px; opacity: 0.92; }
+
+    .alert-box {
+      background: #e6f4ea;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .status-warn { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; }
+
+    .log-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 9px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .link-btn { background: none; border: none; color: var(--red); font-weight: 700; font-size: 0.85rem; cursor: pointer; padding: 4px 6px; }
+    .error-msg { color: var(--red); font-size: 0.85rem; font-weight: 600; margin: -4px 0 10px; }
+    code { background: #f3ebd8; padding: 2px 6px; border-radius: 5px; font-size: 0.82rem; color: var(--navy); }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    footer p { margin: 4px 0; }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Çocuk Dostu Esnaf — Acil Koordinasyon Paneli</h1>
+    <p>Onaylı Esnaf İçin Canlı Bildirim Prototipi (ntfy)</p>
+  </header>
+
+  <main>
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="loginView" class="card">
+      <span class="badge badge-demo">KAPALI DEVRE PROTOTİP</span>
+      <h2 style="margin: 4px 0 8px; font-size: 1.1rem;">Onaylı Esnaf Girişi</h2>
+      <p class="muted" style="margin-top: 0;">
+        Bu panel yalnızca doğrulama kodu tanımlanan esnafların hızlı koordinasyon ve ilk destek adımlarına ulaşması içindir.
+      </p>
+
+      <label for="merchantSelect">Esnaf / İşletme Kodu</label>
+      <select id="merchantSelect">
+        <option value="ESN-01 | Örnek Kırtasiye">ESN-01 | Örnek Kırtasiye</option>
+        <option value="ESN-02 | Örnek Fırın">ESN-02 | Örnek Fırın</option>
+        <option value="ESN-03 | Örnek Market">ESN-03 | Örnek Market</option>
+        <option value="ESN-04 | Örnek Eczane">ESN-04 | Örnek Eczane</option>
+      </select>
+
+      <label for="pinInput">Doğrulama PIN Kodu</label>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Demo PIN: 2027" />
+      <div id="loginError" class="error-msg hidden">Hatalı PIN kodu. Demo giriş için: 2027</div>
+
+      <button class="btn btn-primary" id="loginBtn">Panele Giriş Yap</button>
+      <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">Ana Sayfaya / Haritaya Dön</a>
+    </section>
+
+    <!-- 2. ANA PANEL -->
+    <section id="appView" class="hidden">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <span class="badge">ONAYLI ESNAF</span>
+            <div id="merchantLabel" style="font-weight: 700; font-size: 0.98rem;"></div>
+          </div>
+          <button class="link-btn" id="logoutBtn">Çıkış</button>
+        </div>
+        <p class="muted" style="margin: 6px 0 0;">
+          Rol tanımı: <strong>Fiziki müdahale değil</strong>; güvenli ortam sağlama, 112 ve okul iletişimini hızlandırma ve tanıklık.
+        </p>
+        <p class="muted" style="margin: 6px 0 0;">
+          ntfy Kanalı: <code id="topicDisplay"></code>
+        </p>
       </div>
-    </div>
-    <div class="hero-logo">
-      <svg viewBox="0 0 1000 1000" role="img" aria-label="Çocuk Dostu Esnaf rozeti: tentenin altında gülümseyen iki çocuk"><use href="#logo-art"/></svg>
-    </div>
-  </div>
-</div>
 
-<section id="neden">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Proje neden var</span>
-      <h2>Sokakta korkan bir çocuk, ilk olarak bir dükkâna sığınabilir.</h2>
-      <p class="lede">Dükkânlar gün boyu açık, görünür ve içinde yetişkin olan yerlerdir. Proje bu doğal güveni ortak bir işaretle görünür hâle getirir.</p>
-    </div>
-    <div class="why">
-      <article><h3>Tanıdık yüz</h3><p>Esnaf mahallenin tanıdığı insandır. Çocuk için yabancıya yaklaşmaktan daha kolaydır.</p></article>
-      <article><h3>Görünür yer</h3><p>Dükkânın kapısı sokağa açıktır, içeride insanlar vardır. Çocuk tek başına kalmaz.</p></article>
-      <article><h3>Tek bir işaret</h3><p>Çocukların akılda tutacağı tek bir rozet var: tentenin altında gülümseyen iki çocuk.</p></article>
-    </div>
-  </div>
-</section>
+      <!-- ACİL BUTON -->
+      <div class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.05rem;">Hızlı Destek Çağrısı</h2>
+        <p class="muted" style="margin: 0 0 8px;">
+          Yanlış basmayı önlemek için aşağıdaki butona <strong>3 saniye basılı tutun</strong>.
+        </p>
 
-<section id="isleyis" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">İşleyiş</span>
-      <h2>Proje dört adımda hayata geçiyor.</h2>
-      <p class="lede">Önce esnafla, sonra öğrencilerle görüşülür. Ardından işaret asılır ve ağ çalışmaya başlar.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Esnafla görüşme</h3><p>Gönüllü esnafla yüz yüze konuşulur. Projenin amacı, yapılacaklar ve yapılmayacaklar anlatılır. Katılım gönüllüdür.</p></li>
-      <li><h3>Öğrencilerle görüşme</h3><p>Çocuklara işaretin ne anlama geldiği ve korktuklarında ne yapacakları, sade bir dille anlatılır.</p></li>
-      <li><h3>İşaret ve karekod</h3><p>Onaylanan dükkânın vitrinine rozet asılır. Karekod, dükkânın projeye gerçekten katıldığını gösteren sayfayı açar.</p></li>
-      <li><h3>Tehlike anında</h3><p>Çocuk işaretli dükkâna girer. Esnaf onu içeride güvenle bekletir ve 112'yi arar.</p></li>
-    </ol>
-  </div>
-</section>
+        <div class="hold-wrap">
+          <button id="holdBtn" class="hold-btn" type="button">
+            <div id="holdProgress" class="hold-progress"></div>
+            <span class="hold-label" id="holdLabel">DESTEK ÇAĞRISI OLUŞTUR</span>
+            <span class="hold-sub" id="holdSub">Başlatmak için 3 saniye basılı tutun</span>
+          </button>
+        </div>
 
-<section id="esnaf">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Esnaf için rehber</span>
-      <h2>Dükkânınıza korkmuş bir çocuk girdiğinde.</h2>
-      <p class="lede">Esnafın görevi müdahale etmek değil, çocuğu güvende tutmak ve yetkilileri çağırmaktır.</p>
-    </div>
-    <div class="guide">
-      <section class="card do" aria-labelledby="yapin">
-        <h3 id="yapin">Yapın</h3>
-        <ul>
-          <li>Sakin ve yumuşak bir sesle konuşun. Çocuğa güvende olduğunu söyleyin.</li>
-          <li>Çocuğu dükkânın görünür bir yerinde oturtun. Su ya da sandalye verin.</li>
-          <li>Hemen 112'yi arayın ve durumu anlatın.</li>
-          <li>Yetkililer gelene kadar çocuğu yalnız bırakmayın. Yanında bir yetişkin bulunsun.</li>
-          <li>Çocuğun anlattıklarını yargılamadan dinleyin. Saati ve duyduklarınızı kısaca not edin.</li>
-        </ul>
-      </section>
-      <section class="card dont" aria-labelledby="yapmayin">
-        <h3 id="yapmayin">Yapmayın</h3>
-        <ul>
-          <li>Çocuğu dükkânın kapalı ya da arka bir bölümüne almayın.</li>
-          <li>Çocuğa art arda soru sormayın. Anlatmaya zorlamayın.</li>
-          <li>Çocuğun fotoğrafını çekmeyin, paylaşmayın.</li>
-          <li>Çocuğu yetkili olmayan biriyle göndermeyin. Kendi aracınızla eve bırakmayın.</li>
-          <li>Çocuğu korkutan kişiyle kendiniz yüzleşmeyin.</li>
-        </ul>
-      </section>
-    </div>
-    <p class="note">Bu rehber taslaktır. Yayına girmeden önce projeye destek veren okul, emniyet ve belediye yetkilileriyle birlikte netleştirilmelidir.</p>
-  </div>
-</section>
+        <div id="activeAlert" class="alert-box hidden"></div>
 
-<section id="cocuklar" class="kids">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Çocuklar için</span>
-      <h2>Korktuğunda ne yapacaksın?</h2>
-      <p class="lede">Biri seni rahatsız ediyorsa, takip ediyorsa ya da kendini güvende hissetmiyorsan:</p>
-    </div>
-    <div class="kid-steps">
-      <div class="kid-step"><span class="big">1. İşareti ara</span><p>Vitrinde tentenin altında iki çocuk olan rozeti olan bir dükkân bul.</p></div>
-      <div class="kid-step"><span class="big">2. İçeri gir</span><p>Esnafa "Yardım istiyorum" de. Nedenini hemen anlatmak zorunda değilsin.</p></div>
-      <div class="kid-step"><span class="big">3. İçeride bekle</span><p>Esnaf seni yalnız bırakmaz. Yardım gelene kadar yanında olur.</p></div>
-    </div>
-    <div class="help">
-      <span>Rozetli dükkân yoksa kalabalık ve aydınlık bir yere git.</span>
-      <span><b>112</b>Acil yardım</span>
-      <span><b>183</b>Sosyal destek hattı</span>
-    </div>
-  </div>
-</section>
+        <div style="margin-top: 12px;">
+          <a href="tel:112" class="btn btn-112">112 ACİL ÇAĞRI MERKEZİNİ ARA</a>
+        </div>
 
-<section id="harita">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Güvenli noktalar haritası</span>
-      <h2>Rozetli dükkânlar tek haritada.</h2>
-      <p class="lede">Karekod bu sayfaya götürür. Bir dükkân listede ve haritada yoksa üzerindeki rozet geçerli değildir. Aşağıdaki harita örnek verilerle hazırlanmış bir taslaktır.</p>
-    </div>
-    <div class="map-grid">
-      <div class="map-box" style="width: 100%; flex: 1 1 100%;">
-        <iframe 
-          src="https://www.google.com/maps/d/u/0/embed?mid=13s598lWEUKWskYP1ZMpH6I2Wk2cIYFg&ehbc=2E312F" 
-          width="100%" 
-          height="500" 
-          style="border:0; display:block;" 
-          allowfullscreen="" 
-          loading="lazy">
-        </iframe>
+        <div class="grid-2">
+          <button id="waBtn" class="btn btn-wa" type="button">WhatsApp Konum</button>
+          <button id="smsBtn" class="btn btn-sms" type="button">SMS Konum</button>
+        </div>
+        <button id="copyBtn" class="btn btn-outline" type="button" style="margin-top: 10px;">
+          Hazır Çağrı Mesajını Kopyala
+        </button>
+        <a id="ntfyOpenBtn" href="#" target="_blank" class="btn btn-outline" style="margin-top: 10px;">
+          ntfy Kanalını Aç (Canlı Akış)
+        </a>
+        <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">
+          Haritaya Dön
+        </a>
+        <p id="copyFeedback" class="muted hidden" style="margin: 6px 0 0; color: #15803d; font-weight: 600;">
+          Mesaj kopyalandı.
+        </p>
       </div>
-    </div>
-  </div>
-</section>
-<section id="sss" style="background:var(--surface-2)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Sık sorulan sorular</span>
-      <h2>Aklınıza takılanlar.</h2>
-    </div>
-    <div class="faq">
-      <details open><summary>Esnaf projeye nasıl katılır?</summary><p>Proje ekibi dükkânı ziyaret eder, rehberi birlikte okur. Esnaf kabul ederse rozet teslim edilir ve dükkân haritaya eklenir.</p></details>
-      <details><summary>Katılım zorunlu mu?</summary><p>Hayır. Proje tamamen gönüllülüğe dayanır. Esnaf istediği zaman projeden ayrılabilir. Rozet geri alınır ve harita güncellenir.</p></details>
-      <details><summary>Rozet sahte olabilir mi?</summary><p>Bu yüzden her rozette karekod var. Karekod dükkânın projeye katıldığını gösteren sayfayı açar. Dükkân listede yoksa rozet geçerli değildir.</p></details>
-      <details><summary>Esnaf polisin yerine mi geçiyor?</summary><p>Hayır. Esnafın görevi çocuğu içeride güvenle bekletmek ve 112'yi aramaktır. Müdahale yetkililere aittir.</p></details>
-      <details><summary>Çocuklardan bilgi toplanıyor mu?</summary><p>Proje ilkesi olarak çocuklardan ad, fotoğraf ya da konum bilgisi toplanmaz. Haritada yalnızca dükkânların bilgisi yer alır.</p></details>
-      <details><summary>Dükkân kapalıysa ne olur?</summary><p>Haritada her dükkânın çalışma saati yazar. Çocuklara kapalı bir dükkâna değil, açık ve rozetli bir dükkâna gitmeleri öğretilir.</p></details>
-    </div>
-  </div>
-</section>
 
-<section id="katilim" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Katılın</span>
-      <h2>Mahallenizde bir güvenli nokta olun.</h2>
-      <p class="lede">Esnaf, okul ya da kurum olarak projeye katılmak veya destek vermek için bizimle iletişime geçin.</p>
-    </div>
-    <div class="join">
-      <div>
-        <h3>Esnafsanız</h3>
-        <p>Dükkânınızda bir güvenli nokta olmak istiyorsanız ekibimiz sizi ziyaret eder, rehberi birlikte okur ve rozetinizi teslim eder.</p>
+      <!-- ÇEVRİM DIŞI ACİL DURUM ADIM KARTI -->
+      <div class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.02rem;">Acil Durum Adım Kartı (Çevrim Dışı)</h2>
+        <div class="checklist-item">
+          <input type="checkbox" id="c1" />
+          <label for="c1" style="margin:0; font-weight:400;">Çocuğu kapı önü / kasa yanı gibi <strong>açık ve görünür</strong> güvenli alanda bekletin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c2" />
+          <label for="c2" style="margin:0; font-weight:400;">Sakin ses tonuyla konuşun, kişisel bilgi sorgulaması yapmayın.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c3" />
+          <label for="c3" style="margin:0; font-weight:400;"><strong>Fiziki müdahale veya tartışmaya</strong> kesinlikle girmeyin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c4" />
+          <label for="c4" style="margin:0; font-weight:400;"><strong>112</strong> ve okul idaresine/rehberlik servisine bilgi verin.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c5" />
+          <label for="c5" style="margin:0; font-weight:400;">Yetkililer veya doğrulanmış aile üyesi gelene kadar çocuğu yalnız bırakmayın.</label>
+        </div>
       </div>
-      <div>
-        <h3>Okul ya da kurumsanız</h3>
-        <p>Öğrencilerle görüşme yapmak, projeye destek vermek veya kendi mahallenizde başlatmak için bize yazın.</p>
+
+      <!-- BİLDİRİM KAYDI -->
+      <div class="card">
+        <div class="topbar">
+          <h2 style="margin: 0; font-size: 1.02rem;">Koordinasyon Kayıtları</h2>
+          <button class="link-btn" id="clearLogBtn" style="color: var(--muted);">Temizle</button>
+        </div>
+        <div id="logList"></div>
       </div>
-    </div>
-    <div class="contact">
-      <div>E-posta <span class="placeholder">e-posta adresi eklenecek</span></div>
-      <div>Telefon <span class="placeholder">telefon eklenecek</span></div>
-    </div>
-  </div>
-</section>
-</main>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap">
-    <span>Çocuk Dostu Esnaf · Gönüllü Güvenli Nokta</span>
-    <span>Taslak sürüm. İçerikler proje ortaklarıyla netleştirilecektir.</span>
-  </div>
-</footer>
+  <footer>
+    <p><strong>Proje Danışman Öğretmeni:</strong> Ömer Faruk Tanhan</p>
+    <p><strong>Öğrenciler:</strong> Muhammed Talha Uyanık, Muhammed Musap Cengiz, Hamza Burak Yavuzer</p>
+    <p><strong>Danışman İletişim:</strong> <a href="tel:+905424750998">0542 475 09 98</a></p>
+    <p style="margin-top:6px;">Çocuk Dostu Esnaf • TÜBİTAK 2204-B Dijital Prototip</p>
+  </footer>
 
-<script>
-(function(){
-  var shops=[
-    {name:"Örnek Bakkal",addr:"Ana Cadde",hours:"08:00 – 22:00",dist:"yaklaşık 2 dk",x:230,y:110},
-    {name:"Örnek Kırtasiye",addr:"Okul Caddesi",hours:"08:30 – 19:00",dist:"yaklaşık 1 dk",x:320,y:255},
-    {name:"Örnek Eczane",addr:"Çınar Sokak",hours:"09:00 – 20:00",dist:"yaklaşık 4 dk",x:140,y:200},
-    {name:"Örnek Fırın",addr:"Ana Cadde",hours:"06:30 – 20:00",dist:"yaklaşık 2 dk",x:430,y:110},
-    {name:"Örnek Kuaför",addr:"Lale Sokak",hours:"09:00 – 19:00",dist:"yaklaşık 3 dk",x:500,y:240}
-  ];
-  var NS="http://www.w3.org/2000/svg";
-  var pinsG=document.getElementById("pins");
-  var list=document.getElementById("shoplist");
-  var pinEls=[],btnEls=[];
-  function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
-  function select(i){
-    shops.forEach(function(s,j){
-      var on=i===j;
-      pinEls[j].classList.toggle("active",on);
-      pinEls[j].setAttribute("transform","translate("+s.x+","+s.y+") scale("+(on?1.3:1)+")");
-      btnEls[j].setAttribute("aria-pressed",on?"true":"false");
+  <script>
+    const DEMO_PIN = "2027";
+    const HOLD_DURATION = 3000;
+    const NTFY_TOPIC = "cocuk-dostu-esnaf-batman-94x2";
+    const NTFY_BASE_URL = "https://ntfy.sh";
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const merchantSelect = document.getElementById("merchantSelect");
+    const pinInput = document.getElementById("pinInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const merchantLabel = document.getElementById("merchantLabel");
+    const topicDisplay = document.getElementById("topicDisplay");
+    const ntfyOpenBtn = document.getElementById("ntfyOpenBtn");
+
+    const holdBtn = document.getElementById("holdBtn");
+    const holdProgress = document.getElementById("holdProgress");
+    const holdLabel = document.getElementById("holdLabel");
+    const holdSub = document.getElementById("holdSub");
+    const activeAlert = document.getElementById("activeAlert");
+
+    const waBtn = document.getElementById("waBtn");
+    const smsBtn = document.getElementById("smsBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    const logList = document.getElementById("logList");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+
+    topicDisplay.textContent = NTFY_TOPIC;
+    ntfyOpenBtn.href = `${NTFY_BASE_URL}/${NTFY_TOPIC}`;
+
+    let currentMerchant = localStorage.getItem("cde_merchant") || "";
+    let lastCoords = null;
+    let holdTimer = null;
+    let holdStart = 0;
+    let animFrame = null;
+
+    function openApp(merchant) {
+      currentMerchant = merchant;
+      localStorage.setItem("cde_merchant", merchant);
+      merchantLabel.textContent = merchant;
+      loginView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      renderLogs();
+    }
+
+    function logout() {
+      localStorage.removeItem("cde_merchant");
+      currentMerchant = "";
+      pinInput.value = "";
+      loginError.classList.add("hidden");
+      appView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+    }
+
+    loginBtn.addEventListener("click", () => {
+      if (pinInput.value.trim() === DEMO_PIN) {
+        loginError.classList.add("hidden");
+        openApp(merchantSelect.value);
+      } else {
+        loginError.classList.remove("hidden");
+      }
     });
-    var s=shops[i];
-    document.getElementById("d-name").textContent=s.name;
-    document.getElementById("d-addr").textContent=s.addr;
-    document.getElementById("d-hours").textContent=s.hours;
-    document.getElementById("d-dist").textContent=s.dist;
-    pinsG.appendChild(pinEls[i]);
-  }
-  shops.forEach(function(s,i){
-    var g=el("g",{"class":"pin",tabindex:"0",role:"button","aria-label":s.name,transform:"translate("+s.x+","+s.y+")"});
-    g.appendChild(el("circle",{"class":"dot",r:"15"}));
-    g.appendChild(el("path",{d:"M0,7 C-9,1 -10,-5 -5,-7 C-2,-8 0,-6 0,-4 C0,-6 2,-8 5,-7 C10,-5 9,1 0,7 Z"}));
-    g.addEventListener("click",function(){select(i)});
-    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i)}});
-    pinsG.appendChild(g);pinEls.push(g);
-    var li=document.createElement("li");
-    var b=document.createElement("button");
-    b.type="button";
-    b.innerHTML="<span></span><small></small>";
-    b.firstChild.textContent=s.name;
-    b.lastChild.textContent=s.hours.split(" – ")[0]+"–"+s.hours.split(" – ")[1];
-    b.addEventListener("click",function(){select(i)});
-    li.appendChild(b);list.appendChild(li);btnEls.push(b);
-  });
-  select(0);
-})();
-</script>
 
-</body></html>
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loginBtn.click();
+    });
+
+    logoutBtn.addEventListener("click", logout);
+    if (currentMerchant) openApp(currentMerchant);
+
+    function getTimeStr() {
+      return new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function buildMessage(coords) {
+      const time = getTimeStr();
+      const locText = coords
+        ? `https://maps.google.com/?q=${coords.lat},${coords.lng}`
+        : "(Konum izni kapalı / okul çevresi)";
+      return `[ÇOCUK DOSTU ESNAF - DESTEK ÇAĞRISI]\nİşletme: ${currentMerchant}\nSaat: ${time}\nDurum: Okul çevresinde desteğe ihtiyaç duyan öğrenci var. Yetkililer ulaşana kadar güvenli alanda bekleniyor.\nKonum: ${locText}`;
+    }
+
+    function saveLog(entry) {
+      const logs = JSON.parse(localStorage.getItem("cde_logs") || "[]");
+      logs.unshift(entry);
+      localStorage.setItem("cde_logs", JSON.stringify(logs.slice(0, 10)));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("cde_logs") || "[]");
+      if (logs.length === 0) {
+        logList.innerHTML = `<p class="muted" style="margin-top:8px;">Henüz çağrı kaydı yok.</p>`;
+        return;
+      }
+      logList.innerHTML = logs.map((item) => `
+        <div class="log-item">
+          <strong>${item.time}</strong> — ${item.merchant}<br />
+          <span class="muted">${item.locationText}</span>
+        </div>
+      `).join("");
+    }
+
+    clearLogBtn.addEventListener("click", () => {
+      localStorage.removeItem("cde_logs");
+      renderLogs();
+    });
+
+    async function sendNtfy(coords, time) {
+      const locUrl = coords ? `https://maps.google.com/?q=${coords.lat},${coords.lng}` : "";
+      const bodyText = `İşletme: ${currentMerchant}\nSaat: ${time}\nOkul çevresinde desteğe ihtiyaç duyan öğrenci var.${locUrl ? "\nKonum: " + locUrl : ""}`;
+
+      try {
+        const res = await fetch(`${NTFY_BASE_URL}/${NTFY_TOPIC}`, {
+          method: "POST",
+          headers: {
+            "Title": "Cocuk Dostu Esnaf - Destek Cagrisi",
+            "Priority": "5",
+            "Tags": "rotating_light,shield"
+          },
+          body: bodyText
+        });
+        if (res.ok) return { ok: true, msg: "ntfy bildirimi kanala gönderildi." };
+        return { ok: false, msg: `ntfy sunucusu tarayıcı gönderimini reddetti (HTTP ${res.status}).` };
+      } catch (err) {
+        return { ok: false, msg: "Tarayıcı gönderimi engellendi (CORS / bağlantı)." };
+      }
+    }
+
+    function triggerEmergency() {
+      holdLabel.textContent = "ÇAĞRI OLUŞTURULDU";
+      holdSub.textContent = "Konum alınıyor ve bildirim gönderiliyor...";
+      holdProgress.style.width = "100%";
+
+      const finish = async (coords) => {
+        lastCoords = coords;
+        const time = getTimeStr();
+        const locTxt = coords
+          ? `GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`
+          : "Konum alınamadı (izin kapalı)";
+
+        const ntfyResult = await sendNtfy(coords, time);
+
+        activeAlert.classList.remove("hidden", "status-warn");
+        if (!ntfyResult.ok) activeAlert.classList.add("status-warn");
+
+        activeAlert.innerHTML = `
+          <strong>Destek çağrısı kaydedildi (${time}).</strong><br />
+          İşletme: ${currentMerchant}<br />
+          ${locTxt}<br />
+          <strong>ntfy durumu:</strong> ${ntfyResult.msg}<br />
+          <em>Şimdi 112 butonundan arama yapabilir veya WhatsApp/SMS ile konum paylaşabilirsiniz.</em>
+        `;
+
+        saveLog({
+          time,
+          merchant: currentMerchant,
+          locationText: `${locTxt} • ${ntfyResult.ok ? "ntfy gönderildi" : "yerel kayıt"}`
+        });
+
+        setTimeout(() => {
+          holdProgress.style.width = "0%";
+          holdLabel.textContent = "DESTEK ÇAĞRISI OLUŞTUR";
+          holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+        }, 1800);
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => finish({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          () => finish(null),
+          { enableHighAccuracy: true, timeout: 4000 }
+        );
+      } else {
+        finish(null);
+      }
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      if (holdTimer) return;
+      holdStart = Date.now();
+      holdSub.textContent = "Basılı tutmaya devam edin...";
+
+      const step = () => {
+        const elapsed = Date.now() - holdStart;
+        const pct = Math.min((elapsed / HOLD_DURATION) * 100, 100);
+        holdProgress.style.width = pct + "%";
+        if (elapsed < HOLD_DURATION) animFrame = requestAnimationFrame(step);
+      };
+      animFrame = requestAnimationFrame(step);
+
+      holdTimer = setTimeout(() => {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        cancelAnimationFrame(animFrame);
+        triggerEmergency();
+      }, HOLD_DURATION);
+    }
+
+    function cancelHold() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        cancelAnimationFrame(animFrame);
+        holdProgress.style.width = "0%";
+        holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+      }
+    }
+
+    holdBtn.addEventListener("mousedown", startHold);
+    holdBtn.addEventListener("touchstart", startHold, { passive: false });
+    ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((ev) => {
+      holdBtn.addEventListener(ev, cancelHold);
+    });
+
+    waBtn.addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildMessage(lastCoords))}`, "_blank");
+    });
+
+    smsBtn.addEventListener("click", () => {
+      window.location.href = `sms:?body=${encodeURIComponent(buildMessage(lastCoords))}`;
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage(lastCoords));
+        copyFeedback.classList.remove("hidden");
+        setTimeout(() => copyFeedback.classList.add("hidden"), 2000);
+      } catch {
+        alert(buildMessage(lastCoords));
+      }
+    });
+  </script>
+</body>
+</html>
