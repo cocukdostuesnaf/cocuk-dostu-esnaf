@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#1B2F5B" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Esnaf Paneli" />
   <title>Çocuk Dostu Esnaf — Onaylı Esnaf Acil Paneli</title>
   <style>
     :root {
       --navy: #1B2F5B;
-      --gold: #C9A66B;
       --teal: #0f766e;
       --red: #b91c1c;
       --bg: #FBF6EA;
@@ -200,7 +197,6 @@
   </header>
 
   <main>
-    <!-- 1. GİRİŞ EKRANI -->
     <section id="loginView" class="card">
       <span class="badge badge-demo">YETKİLİ GİRİŞİ</span>
       <h2 style="margin: 4px 0 8px; font-size: 1.1rem;">Onaylı Esnaf Girişi</h2>
@@ -217,14 +213,13 @@
       </select>
 
       <label for="pinInput">Doğrulama PIN Kodu</label>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN kodunuzu giriniz" autocomplete="off" />
-      <div id="loginError" class="error-msg hidden">Hatalı PIN kodu veya bağlantı sorunu.</div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN kodunuzu giriniz" autocomplete="off" />
+      <div id="loginError" class="error-msg hidden"></div>
 
       <button class="btn btn-primary" id="loginBtn" type="button">Panele Giriş Yap</button>
       <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">Ana Sayfaya / Haritaya Dön</a>
     </section>
 
-    <!-- 2. ANA PANEL -->
     <section id="appView" class="hidden">
       <div class="card">
         <div class="topbar">
@@ -239,7 +234,6 @@
         </p>
       </div>
 
-      <!-- ACİL BUTON -->
       <div class="card">
         <h2 style="margin: 0 0 6px; font-size: 1.05rem;">Hızlı Destek Çağrısı</h2>
         <p class="muted" style="margin: 0 0 8px;">
@@ -267,15 +261,12 @@
         <button id="copyBtn" class="btn btn-outline" type="button" style="margin-top: 10px;">
           Hazır Çağrı Mesajını Kopyala
         </button>
-        <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">
-          Haritaya Dön
-        </a>
+        <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">Haritaya Dön</a>
         <p id="copyFeedback" class="muted hidden" style="margin: 6px 0 0; color: #15803d; font-weight: 600;">
           Mesaj kopyalandı.
         </p>
       </div>
 
-      <!-- ÇEVRİM DIŞI ACİL DURUM ADIM KARTI -->
       <div class="card">
         <h2 style="margin: 0 0 6px; font-size: 1.02rem;">Acil Durum Adım Kartı (Çevrim Dışı)</h2>
         <div class="checklist-item">
@@ -300,7 +291,6 @@
         </div>
       </div>
 
-      <!-- BİLDİRİM KAYDI -->
       <div class="card">
         <div class="topbar">
           <h2 style="margin: 0; font-size: 1.02rem;">Koordinasyon Kayıtları</h2>
@@ -351,6 +341,11 @@
     let holdStart = 0;
     let animFrame = null;
 
+    function showLoginError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
     function openApp(merchant, pin) {
       currentMerchant = merchant;
       sessionPin = pin;
@@ -376,8 +371,7 @@
     loginBtn.addEventListener("click", async () => {
       const enteredPin = pinInput.value.trim();
       if (!enteredPin) {
-        loginError.textContent = "Lütfen PIN kodunuzu giriniz.";
-        loginError.classList.remove("hidden");
+        showLoginError("Lütfen PIN kodunuzu giriniz.");
         return;
       }
 
@@ -391,20 +385,17 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "login", pin: enteredPin })
         });
-        const data = await res.json().catch(() => ({}));
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {}
 
         if (res.ok && data.ok) {
           openApp(merchantSelect.value, enteredPin);
-        } else if (res.status === 401) {
-          loginError.textContent = "Hatalı PIN kodu.";
-          loginError.classList.remove("hidden");
         } else {
-          loginError.textContent = "Doğrulama sunucusu yanıt vermedi.";
-          loginError.classList.remove("hidden");
+          showLoginError(data.msg || `Sunucu hatası (HTTP ${res.status})`);
         }
       } catch {
-        loginError.textContent = "Bağlantı engellendi. İnternetinizi kontrol edin.";
-        loginError.classList.remove("hidden");
+        showLoginError("Worker adresine ulaşılamadı. İnternetinizi veya ağ filtresini kontrol edin.");
       } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = "Panele Giriş Yap";
@@ -470,12 +461,14 @@
             message: bodyText
           })
         });
-        const data = await res.json().catch(() => ({}));
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {}
         if (res.ok && data.ok) {
           return { ok: true, msg: data.msg || "Bildirim koordinasyon ekibine iletildi." };
         }
-        return { ok: false, msg: data.msg || `Sunucu isteği reddetti (HTTP ${res.status}).` };
-      } catch (err) {
+        return { ok: false, msg: data.msg || `Sunucu hatası (HTTP ${res.status})` };
+      } catch {
         return { ok: false, msg: "Bağlantı engellendi (CORS / ağ filtresi)." };
       }
     }
