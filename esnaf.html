@@ -206,10 +206,18 @@
 
       <label for="merchantSelect">Esnaf / İşletme Kodu</label>
       <select id="merchantSelect">
-        <option value="ESN-01 | Örnek Kırtasiye">ESN-01 | Örnek Kırtasiye</option>
-        <option value="ESN-02 | Örnek Fırın">ESN-02 | Örnek Fırın</option>
-        <option value="ESN-03 | Örnek Market">ESN-03 | Örnek Market</option>
-        <option value="ESN-04 | Örnek Eczane">ESN-04 | Örnek Eczane</option>
+        <option value="ESN-01 | Büşra Ak Butik">ESN-01 | Büşra Ak Butik</option>
+        <option value="ESN-02 | Park Fırın ve Sihirli Tatlılar">ESN-02 | Park Fırın ve Sihirli Tatlılar</option>
+        <option value="ESN-03 | Mamistan Butik">ESN-03 | Mamistan Butik</option>
+        <option value="ESN-04 | Has Hatay Efsane">ESN-04 | Has Hatay Efsane</option>
+        <option value="ESN-05 | Modern Avize">ESN-05 | Modern Avize</option>
+        <option value="ESN-06 | Komagene Etsiz Çiğköfte">ESN-06 | Komagene Etsiz Çiğköfte</option>
+        <option value="ESN-07 | Derzi">ESN-07 | Derzi</option>
+        <option value="ESN-08 | Vi-fi Bijuteri">ESN-08 | Vi-fi Bijuteri</option>
+        <option value="ESN-09 | Lezzet Durağı">ESN-09 | Lezzet Durağı</option>
+        <option value="ESN-10 | İsot King Çiğköfte">ESN-10 | İsot King Çiğköfte</option>
+        <option value="ESN-11 | DNA Kırtasiye">ESN-11 | DNA Kırtasiye</option>
+        <option value="ESN-12 | Beyzanur Sevim Butik">ESN-12 | Beyzanur Sevim Butik</option>
       </select>
 
       <label for="pinInput">Doğrulama PIN Kodu</label>
@@ -237,14 +245,14 @@
       <div class="card">
         <h2 style="margin: 0 0 6px; font-size: 1.05rem;">Hızlı Destek Çağrısı</h2>
         <p class="muted" style="margin: 0 0 8px;">
-          Yanlış basmayı önlemek için aşağıdaki butona <strong>3 saniye basılı tutun</strong>.
+          Yanlış basmayı önlemek için aşağıdaki butona <strong>1,5 saniye basılı tutun</strong>.
         </p>
 
         <div class="hold-wrap">
           <button id="holdBtn" class="hold-btn" type="button">
             <div id="holdProgress" class="hold-progress"></div>
             <span class="hold-label" id="holdLabel">DESTEK ÇAĞRISI OLUŞTUR</span>
-            <span class="hold-sub" id="holdSub">Başlatmak için 3 saniye basılı tutun</span>
+            <span class="hold-sub" id="holdSub">Başlatmak için 1,5 saniye basılı tutun</span>
           </button>
         </div>
 
@@ -341,6 +349,10 @@
     let holdStart = 0;
     let animFrame = null;
 
+    function getMerchantCode(merchantText) {
+      return String(merchantText || "").split("|")[0].trim();
+    }
+
     function showLoginError(msg) {
       loginError.textContent = msg;
       loginError.classList.remove("hidden");
@@ -369,7 +381,10 @@
     }
 
     loginBtn.addEventListener("click", async () => {
+      const selectedMerchant = merchantSelect.value;
+      const merchantCode = getMerchantCode(selectedMerchant);
       const enteredPin = pinInput.value.trim();
+
       if (!enteredPin) {
         showLoginError("Lütfen PIN kodunuzu giriniz.");
         return;
@@ -383,14 +398,18 @@
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "login", pin: enteredPin })
+          body: JSON.stringify({
+            action: "login",
+            merchantCode,
+            pin: enteredPin
+          })
         });
         const text = await res.text();
         let data = {};
         try { data = JSON.parse(text); } catch {}
 
         if (res.ok && data.ok) {
-          openApp(merchantSelect.value, enteredPin);
+          openApp(selectedMerchant, enteredPin);
         } else {
           showLoginError(data.msg || `Sunucu hatası (HTTP ${res.status})`);
         }
@@ -448,6 +467,7 @@
     });
 
     async function sendAlert(coords, time) {
+      const merchantCode = getMerchantCode(currentMerchant);
       const locUrl = coords ? `https://maps.google.com/?q=${coords.lat},${coords.lng}` : "";
       const bodyText = `İşletme: ${currentMerchant}\nSaat: ${time}\nOkul çevresinde desteğe ihtiyaç duyan öğrenci var.${locUrl ? "\nKonum: " + locUrl : ""}`;
 
@@ -457,6 +477,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "alert",
+            merchantCode,
             pin: sessionPin,
             message: bodyText
           })
@@ -507,7 +528,7 @@
         setTimeout(() => {
           holdProgress.style.width = "0%";
           holdLabel.textContent = "DESTEK ÇAĞRISI OLUŞTUR";
-          holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+          holdSub.textContent = "Başlatmak için 1,5 saniye basılı tutun";
         }, 1800);
       };
 
@@ -550,7 +571,7 @@
         holdTimer = null;
         cancelAnimationFrame(animFrame);
         holdProgress.style.width = "0%";
-        holdSub.textContent = "Başlatmak için 3 saniye basılı tutun";
+        holdSub.textContent = "Başlatmak için 1,5 saniye basılı tutun";
       }
     }
 
