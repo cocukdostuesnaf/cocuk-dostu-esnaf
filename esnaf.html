@@ -105,6 +105,7 @@
     }
 
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-112 { background: var(--red); color: #fff; font-size: 1.06rem; padding: 15px; }
     .btn-wa { background: #15803d; color: #fff; }
@@ -178,7 +179,6 @@
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .link-btn { background: none; border: none; color: var(--red); font-weight: 700; font-size: 0.85rem; cursor: pointer; padding: 4px 6px; }
     .error-msg { color: var(--red); font-size: 0.85rem; font-weight: 600; margin: -4px 0 10px; }
-    code { background: #f3ebd8; padding: 2px 6px; border-radius: 5px; font-size: 0.82rem; color: var(--navy); }
 
     footer {
       text-align: center;
@@ -196,16 +196,16 @@
 
   <header>
     <h1>Çocuk Dostu Esnaf — Acil Koordinasyon Paneli</h1>
-    <p>Onaylı Esnaf İçin Canlı Bildirim Prototipi (ntfy)</p>
+    <p>Onaylı Esnaf İçin Güvenli Bildirim Sistemi</p>
   </header>
 
   <main>
     <!-- 1. GİRİŞ EKRANI -->
     <section id="loginView" class="card">
-      <span class="badge badge-demo">KAPALI DEVRE PROTOTİP</span>
+      <span class="badge badge-demo">YETKİLİ GİRİŞİ</span>
       <h2 style="margin: 4px 0 8px; font-size: 1.1rem;">Onaylı Esnaf Girişi</h2>
       <p class="muted" style="margin-top: 0;">
-        Bu panel yalnızca doğrulama kodu tanımlanan esnafların hızlı koordinasyon ve ilk destek adımlarına ulaşması içindir.
+        Bu panel yalnızca doğrulama kodu tanımlanan onaylı esnafların hızlı koordinasyon ve ilk destek adımlarına ulaşması içindir.
       </p>
 
       <label for="merchantSelect">Esnaf / İşletme Kodu</label>
@@ -217,10 +217,10 @@
       </select>
 
       <label for="pinInput">Doğrulama PIN Kodu</label>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Demo PIN: 2027" />
-      <div id="loginError" class="error-msg hidden">Hatalı PIN kodu. Demo giriş için: 2027</div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN kodunuzu giriniz" autocomplete="off" />
+      <div id="loginError" class="error-msg hidden">Hatalı PIN kodu veya bağlantı sorunu.</div>
 
-      <button class="btn btn-primary" id="loginBtn">Panele Giriş Yap</button>
+      <button class="btn btn-primary" id="loginBtn" type="button">Panele Giriş Yap</button>
       <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">Ana Sayfaya / Haritaya Dön</a>
     </section>
 
@@ -232,13 +232,10 @@
             <span class="badge">ONAYLI ESNAF</span>
             <div id="merchantLabel" style="font-weight: 700; font-size: 0.98rem;"></div>
           </div>
-          <button class="link-btn" id="logoutBtn">Çıkış</button>
+          <button class="link-btn" id="logoutBtn" type="button">Çıkış</button>
         </div>
         <p class="muted" style="margin: 6px 0 0;">
           Rol tanımı: <strong>Fiziki müdahale değil</strong>; güvenli ortam sağlama, 112 ve okul iletişimini hızlandırma ve tanıklık.
-        </p>
-        <p class="muted" style="margin: 6px 0 0;">
-          ntfy Kanalı: <code id="topicDisplay"></code>
         </p>
       </div>
 
@@ -270,9 +267,6 @@
         <button id="copyBtn" class="btn btn-outline" type="button" style="margin-top: 10px;">
           Hazır Çağrı Mesajını Kopyala
         </button>
-        <a id="ntfyOpenBtn" href="#" target="_blank" class="btn btn-outline" style="margin-top: 10px;">
-          ntfy Kanalını Aç (Canlı Akış)
-        </a>
         <a href="index.html" class="btn btn-outline" style="margin-top: 10px;">
           Haritaya Dön
         </a>
@@ -310,7 +304,7 @@
       <div class="card">
         <div class="topbar">
           <h2 style="margin: 0; font-size: 1.02rem;">Koordinasyon Kayıtları</h2>
-          <button class="link-btn" id="clearLogBtn" style="color: var(--muted);">Temizle</button>
+          <button class="link-btn" id="clearLogBtn" style="color: var(--muted);" type="button">Temizle</button>
         </div>
         <div id="logList"></div>
       </div>
@@ -325,10 +319,8 @@
   </footer>
 
   <script>
-    const DEMO_PIN = "2027";
     const HOLD_DURATION = 3000;
-    const NTFY_TOPIC = "cocuk-dostu-esnaf-batman-94x2";
-    const NTFY_BASE_URL = "https://esnaf-bildiriim.alitanhan6.workers.dev";
+    const WORKER_URL = "https://esnaf-bildiriim.alitanhan6.workers.dev";
 
     const loginView = document.getElementById("loginView");
     const appView = document.getElementById("appView");
@@ -338,8 +330,6 @@
     const loginError = document.getElementById("loginError");
     const logoutBtn = document.getElementById("logoutBtn");
     const merchantLabel = document.getElementById("merchantLabel");
-    const topicDisplay = document.getElementById("topicDisplay");
-    const ntfyOpenBtn = document.getElementById("ntfyOpenBtn");
 
     const holdBtn = document.getElementById("holdBtn");
     const holdProgress = document.getElementById("holdProgress");
@@ -354,18 +344,18 @@
     const logList = document.getElementById("logList");
     const clearLogBtn = document.getElementById("clearLogBtn");
 
-    topicDisplay.textContent = NTFY_TOPIC;
-    ntfyOpenBtn.href = `https://ntfy.sh/${NTFY_TOPIC}`;
-
-    let currentMerchant = localStorage.getItem("cde_merchant") || "";
+    let currentMerchant = sessionStorage.getItem("cde_merchant") || "";
+    let sessionPin = sessionStorage.getItem("cde_pin") || "";
     let lastCoords = null;
     let holdTimer = null;
     let holdStart = 0;
     let animFrame = null;
 
-    function openApp(merchant) {
+    function openApp(merchant, pin) {
       currentMerchant = merchant;
-      localStorage.setItem("cde_merchant", merchant);
+      sessionPin = pin;
+      sessionStorage.setItem("cde_merchant", merchant);
+      sessionStorage.setItem("cde_pin", pin);
       merchantLabel.textContent = merchant;
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");
@@ -373,20 +363,51 @@
     }
 
     function logout() {
-      localStorage.removeItem("cde_merchant");
+      sessionStorage.removeItem("cde_merchant");
+      sessionStorage.removeItem("cde_pin");
       currentMerchant = "";
+      sessionPin = "";
       pinInput.value = "";
       loginError.classList.add("hidden");
       appView.classList.add("hidden");
       loginView.classList.remove("hidden");
     }
 
-    loginBtn.addEventListener("click", () => {
-      if (pinInput.value.trim() === DEMO_PIN) {
-        loginError.classList.add("hidden");
-        openApp(merchantSelect.value);
-      } else {
+    loginBtn.addEventListener("click", async () => {
+      const enteredPin = pinInput.value.trim();
+      if (!enteredPin) {
+        loginError.textContent = "Lütfen PIN kodunuzu giriniz.";
         loginError.classList.remove("hidden");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Doğrulanıyor...";
+      loginError.classList.add("hidden");
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "login", pin: enteredPin })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          openApp(merchantSelect.value, enteredPin);
+        } else if (res.status === 401) {
+          loginError.textContent = "Hatalı PIN kodu.";
+          loginError.classList.remove("hidden");
+        } else {
+          loginError.textContent = "Doğrulama sunucusu yanıt vermedi.";
+          loginError.classList.remove("hidden");
+        }
+      } catch {
+        loginError.textContent = "Bağlantı engellendi. İnternetinizi kontrol edin.";
+        loginError.classList.remove("hidden");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Panele Giriş Yap";
       }
     });
 
@@ -395,7 +416,7 @@
     });
 
     logoutBtn.addEventListener("click", logout);
-    if (currentMerchant) openApp(currentMerchant);
+    if (currentMerchant && sessionPin) openApp(currentMerchant, sessionPin);
 
     function getTimeStr() {
       return new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -435,24 +456,27 @@
       renderLogs();
     });
 
-    async function sendNtfy(coords, time) {
+    async function sendAlert(coords, time) {
       const locUrl = coords ? `https://maps.google.com/?q=${coords.lat},${coords.lng}` : "";
       const bodyText = `İşletme: ${currentMerchant}\nSaat: ${time}\nOkul çevresinde desteğe ihtiyaç duyan öğrenci var.${locUrl ? "\nKonum: " + locUrl : ""}`;
 
       try {
-        const res = await fetch(`${NTFY_BASE_URL}/${NTFY_TOPIC}`, {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
-          headers: {
-            "Title": "Cocuk Dostu Esnaf - Destek Cagrisi",
-            "Priority": "5",
-            "Tags": "rotating_light,shield"
-          },
-          body: bodyText
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "alert",
+            pin: sessionPin,
+            message: bodyText
+          })
         });
-        if (res.ok) return { ok: true, msg: "ntfy bildirimi kanala gönderildi." };
-        return { ok: false, msg: `ntfy sunucusu tarayıcı gönderimini reddetti (HTTP ${res.status}).` };
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          return { ok: true, msg: data.msg || "Bildirim koordinasyon ekibine iletildi." };
+        }
+        return { ok: false, msg: data.msg || `Sunucu isteği reddetti (HTTP ${res.status}).` };
       } catch (err) {
-        return { ok: false, msg: "Tarayıcı gönderimi engellendi (CORS / bağlantı)." };
+        return { ok: false, msg: "Bağlantı engellendi (CORS / ağ filtresi)." };
       }
     }
 
@@ -468,23 +492,23 @@
           ? `GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`
           : "Konum alınamadı (izin kapalı)";
 
-        const ntfyResult = await sendNtfy(coords, time);
+        const result = await sendAlert(coords, time);
 
         activeAlert.classList.remove("hidden", "status-warn");
-        if (!ntfyResult.ok) activeAlert.classList.add("status-warn");
+        if (!result.ok) activeAlert.classList.add("status-warn");
 
         activeAlert.innerHTML = `
           <strong>Destek çağrısı kaydedildi (${time}).</strong><br />
           İşletme: ${currentMerchant}<br />
           ${locTxt}<br />
-          <strong>ntfy durumu:</strong> ${ntfyResult.msg}<br />
+          <strong>Bildirim durumu:</strong> ${result.msg}<br />
           <em>Şimdi 112 butonundan arama yapabilir veya WhatsApp/SMS ile konum paylaşabilirsiniz.</em>
         `;
 
         saveLog({
           time,
           merchant: currentMerchant,
-          locationText: `${locTxt} • ${ntfyResult.ok ? "ntfy gönderildi" : "yerel kayıt"}`
+          locationText: `${locTxt} • ${result.ok ? "bildirim gönderildi" : "yerel kayıt"}`
         });
 
         setTimeout(() => {
